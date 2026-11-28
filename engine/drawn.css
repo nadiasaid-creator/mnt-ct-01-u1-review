@@ -1,0 +1,151 @@
+/* Drawn screens (studio addition, see drawn.js). The storyboard size 1280 x 628 is scaled to the screen body. */
+.dw-screen .slide-body{display:flex;align-items:flex-start;justify-content:center;padding-top:8px}
+.dw{position:relative;margin:0 auto;overflow:visible}
+.dw .dwb{position:absolute;top:0;left:0;right:auto;width:1280px;height:628px;transform-origin:0 0;background:none;box-sizing:border-box;padding:24px 44px;
+  display:flex;flex-direction:column;justify-content:center;gap:22px;direction:rtl;color:#243B6B;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--en:"IBM Plex Sans Arabic","Segoe UI",sans-serif;--mono:Consolas,"Courier New",monospace;
+  --aqua:#1F7A68;--teal:#243B6B}
+.dw .dwb *{box-sizing:border-box}
+.dw-msg{width:980px;min-height:34px;font-size:20px;font-weight:700;color:#243B6B;text-align:center}
+.dw-msg.ok{color:#1f7d72}.dw-msg.no{color:#09183A}
+.dw-in{font:22px Consolas,"Courier New",monospace;width:360px;margin:0 14px 0 0;padding:4px 10px;border:2px solid #2EC5A7;text-transform:uppercase;direction:ltr}
+/* click targets: no marking until the hint (2 wrong tries) */
+.dw-tgt{cursor:pointer}.dw.hint-on .dw-tgt{outline:2px dashed #FBB956;outline-offset:2px}.dw-tgt.hit{outline:3px solid #2EC5A7 !important}
+/* the terminal keeps its size; the oldest lines leave (drawn.js) */
+.dw .win .term{min-height:230px;max-height:300px;overflow:hidden}
+/* Job Aid tag: room for two lines */
+.dw .tag{height:auto !important;min-height:120px;width:auto;min-width:200px;max-width:340px;padding:14px 20px;text-align:center}
+/* commands and codes inside Arabic text */
+.dw-code{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:isolate;background:rgba(36,59,107,.08);padding:0 .3em;border-radius:4px;white-space:nowrap}
+.v2-q .dw-code{background:rgba(255,255,255,.14)}
+/* questions bound to the drawing */
+.dw .dw-choice{cursor:pointer;transition:outline-color .2s}
+.dw .dw-choice:hover,.dw .dw-choice:focus{outline:3px solid #2EC5A7;outline-offset:2px}
+.dw .dw-choice.ok{outline:4px solid #1f7d72;outline-offset:2px}
+.dw .dw-choice.no{outline:4px solid #09183A;outline-offset:2px}
+.dw .dw-choice.dw-show{outline:4px solid #FBB956;outline-offset:2px}
+.dw .dw-choice.off{cursor:default}
+.dw .fb.dw-fb{display:block}.dw .fb.dw-fb[hidden]{display:none}.dw .fb.dw-fb.no{background:#09183A}
+.dw .fb.dw-fb .dw-hint{display:block;margin-top:4px;color:#fff;font-weight:400}
+.dw-quiz .dw-item{margin-bottom:18px}
+.dw-quiz .v2-tile4.dw-show{outline:4px solid #FBB956}
+.dw-quiz .dw-hint{display:block;margin-top:6px;color:#8a5a00}
+/* drawing fixes found by QA (round 3): keep the approved look in the course */
+.dw .dwb{--mono:Consolas,"IBM Plex Sans Arabic","Segoe UI",monospace}                 /* Arabic inside code keeps an Arabic font */
+.dw .check div div{display:block;background:none;padding:0}.dw .check div div::before{content:none}   /* one tick per line */
+.dw .row > .b.grow{display:flex;flex:1 1 0;align-self:stretch}.dw .row > .b.grow > .chev{flex:1}.dw .row > .b.grow > .chev > div{display:flex;flex-direction:column;justify-content:center}  /* equal chevrons */
+.dw .row:has(> .b.grow > .chev){width:760px;align-self:center}   /* two chevron steps of equal width */
+.dw .dwb.play .b:not(.in){pointer-events:none}   /* nothing hidden can be clicked or typed in (show-me first) */
+.v2-fb .dw-code{background:rgba(36,59,107,.08)}
+/* ---- exercise screen designs (Amadeus window + "شاهد ثم جرّب" bar + "دورك" bar), class sim-a..e on .dw ----
+   All five keep the approved option C parts; they differ in size and placement. Canvas is 1280 x 628. */
+.dw[class*="sim-"] .dwb{padding:10px 20px}
+.dw[class*="sim-"] .dw-msg{width:auto;font-size:24px}
+.dw[class*="sim-"] .tbar .bt span{font-size:22px;font-weight:700;padding:8px 18px;border-width:2px;color:#243B6B}
+.dw[class*="sim-"] .tbar .bt span.f{color:#fff}
+.dw[class*="sim-"] .dw-in{font-size:28px;height:48px;width:400px}
+/* A: bigger, same layout */
+.dw.sim-a .simc .win,.dw.sim-a .tbar{width:1240px}
+.dw.sim-a .simc .term{font-size:30px;min-height:300px}.dw.sim-a .simc .term > div{line-height:1.6}
+.dw.sim-a .win .wb{font-size:18px}
+.dw.sim-a .tbar{padding:12px 18px}.dw.sim-a .tbar .k{font-size:22px}.dw.sim-a .tbar .tx{font-size:26px}
+.dw.sim-a .simc{gap:10px}
+/* B: task strip on top (dark teal), window in the middle, "دورك" under it */
+.dw.sim-b .simc{gap:0}
+.dw.sim-b .simc > .tbar{order:-1;width:1240px;background:#243B6B;border-color:#243B6B;color:#fff}
+.dw.sim-b .simc > .tbar .k{color:#BFEFE5;font-size:22px}.dw.sim-b .simc > .tbar .tx{font-size:26px;color:#fff}
+.dw.sim-b .simc > .tbar .bt span{background:#fff;border-color:#fff;color:#243B6B}.dw.sim-b .simc > .tbar .bt span.f{background:#FBB956;border-color:#FBB956;color:#243B6B}
+.dw.sim-b .simc .win{width:1240px;border-top:0}
+.dw.sim-b .simc .term{font-size:30px;min-height:290px}.dw.sim-b .simc .term > div{line-height:1.6}
+.dw.sim-b .simc > .b{width:1240px;margin-top:12px}.dw.sim-b .simc > .b .tbar{width:100%}
+.dw.sim-b .simc > .b .tbar .k{font-size:22px}.dw.sim-b .simc > .b .tbar .tx{font-size:26px}
+/* C: side panel (one third) with the task and buttons, window two thirds */
+.dw.sim-c .simc{display:grid;grid-template-columns:400px 1fr;grid-template-rows:auto 1fr auto;gap:14px;align-items:stretch;width:1240px}
+.dw.sim-c .simc .win{grid-column:2;grid-row:1 / 4;width:auto}
+.dw.sim-c .simc .term{font-size:28px;min-height:520px}.dw.sim-c .simc .term > div{line-height:1.6}
+.dw.sim-c .simc > .tbar{grid-column:1;grid-row:1;width:auto;flex-direction:column;align-items:stretch;gap:12px;background:#243B6B;border-color:#243B6B;color:#fff;padding:20px}
+.dw.sim-c .simc > .tbar .k{color:#BFEFE5;font-size:22px}.dw.sim-c .simc > .tbar .tx{font-size:26px;color:#fff;flex:none}
+.dw.sim-c .simc > .tbar .bt{display:flex;gap:10px}.dw.sim-c .simc > .tbar .bt span{flex:1;text-align:center;background:#fff;margin:0}.dw.sim-c .simc > .tbar .bt span.f{background:#FBB956;border-color:#FBB956;color:#243B6B}
+.dw.sim-c .simc > .b{grid-column:1;grid-row:2}.dw.sim-c .simc > .b .tbar{width:auto;flex-direction:column;align-items:stretch;gap:12px;padding:20px;height:100%}
+.dw.sim-c .simc > .b .tbar .k{font-size:22px}.dw.sim-c .simc > .b .tbar .tx{font-size:24px;display:flex;flex-direction:column;gap:12px}
+.dw.sim-c .simc > .b .dw-in{width:100%;margin:0}
+.dw.sim-c .simc > .dw-msg{grid-column:1;grid-row:3}
+/* D: dark card, everything on one dark surface */
+.dw.sim-d .simc{background:#243B6B;padding:16px;gap:12px;width:1260px}
+.dw.sim-d .simc .win{width:100%;border-color:#1B2F58}.dw.sim-d .win .wb{background:#022B3A;font-size:18px}
+.dw.sim-d .simc .term{font-size:30px;min-height:290px}.dw.sim-d .simc .term > div{line-height:1.6}
+.dw.sim-d .simc > .tbar,.dw.sim-d .simc > .b .tbar{width:100%;background:#1B2F58!important;border-color:#1B2F58!important;color:#fff}
+.dw.sim-d .simc > .b{width:100%}
+.dw.sim-d .tbar .k{color:#BFEFE5!important;font-size:22px}.dw.sim-d .tbar .tx{font-size:26px;color:#fff}
+.dw.sim-d .tbar .bt span{background:#fff;border-color:#fff}.dw.sim-d .tbar .bt span.f{background:#FBB956;border-color:#FBB956;color:#243B6B}
+.dw.sim-d .dw-msg{color:#fff}.dw.sim-d .dw-msg.ok{color:#8FE3D8}.dw.sim-d .dw-msg.no{color:#D4DBE9}
+.dw.sim-d .dw-in{background:#fff}
+/* E: the learner types on the Amadeus command line; bars above, large */
+.dw.sim-e .simc{gap:10px}
+.dw.sim-e .simc .win{width:1240px}
+.dw.sim-e .simc .term{font-size:30px;min-height:330px}.dw.sim-e .simc .term > div{line-height:1.6}
+.dw.sim-e .simc > .tbar{order:-2;width:1240px}.dw.sim-e .simc > .b{order:-1;width:1240px}.dw.sim-e .simc > .b .tbar{width:100%}
+.dw.sim-e .tbar .k{font-size:22px}.dw.sim-e .tbar .tx{font-size:26px}
+.dw.sim-e .dw-prompt .dw-in{background:transparent;border:0;border-bottom:3px solid #1F7A68;color:#fff;font:inherit;width:70%;height:auto;padding:0 6px;margin:0}
+.dw.sim-e .dw-prompt .dw-in:focus{outline:none;border-bottom-color:#FBB956}
+/* room for 6 lines in the bigger terminals; the oldest lines leave only after that */
+.dw.sim-a .win .term,.dw.sim-b .win .term,.dw.sim-d .win .term{max-height:350px}.dw.sim-e .win .term{max-height:380px}
+.dw.sim-c .simc .win{display:flex;flex-direction:column}.dw.sim-c .win .term{flex:1;max-height:none}
+/* ---- exercise layouts f-j (Nadia 2026-11-01: the code takes most of the screen; not the bars layout) ----
+   Canvas 1600 x 640 at about full size; the Amadeus window fills it. */
+.dw .dwb:has(.dwx){padding:0;justify-content:flex-start}
+.dw .dwx{width:1600px;height:600px;position:relative;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.dw .dwx .win{flex:1;min-height:0;display:flex;flex-direction:column;width:100%}
+.dw .dwx .win .wb{font-size:20px;padding:8px 16px}
+.dw .dwx .win .term{flex:1;min-height:0;max-height:none!important;font-size:34px;padding:22px 30px;overflow:hidden}
+.dw .dwx .term > div{line-height:1.55}
+.dw .dwx .term .yc{font-size:24px}
+.dw .dwx .dots{display:inline-flex;gap:6px;margin-inline-start:14px;vertical-align:middle}
+.dw .dwx .dots i{width:14px;height:14px;border-radius:50%;background:#C9CED2}.dw .dwx .dots i.on{background:#1F7A68}
+.dw .dwx-task .k,.dw .dwx-you .k{font-size:20px;color:#1F7A68;margin-inline-end:12px;white-space:nowrap}
+.dw .dwx-task .t,.dw .dwx-you .t{font-size:26px;font-weight:700}
+.dw .dwx-you{opacity:.3;transition:opacity .4s}.dw .dwx-you.on{opacity:1}
+.dw .dwx-tools .bt{display:flex;gap:10px}
+.dw .dwx-tools .bt span{font-size:22px;font-weight:700;padding:10px 22px;border:2px solid #1F7A68;background:#fff;color:#243B6B;cursor:pointer;margin:0}
+.dw .dwx-tools .bt span.f{background:#FBB956;border-color:#FBB956;color:#243B6B}
+.dw .dwx .dw-msg{font-size:24px;width:auto;min-height:34px}
+.dw .dwx .dw-prompt .dw-in{background:transparent;border:0;border-bottom:3px solid #1F7A68;color:#fff;font:inherit;width:70%;height:auto;padding:0 6px;margin:0}
+.dw .dwx .dw-prompt .dw-in:focus{outline:none;border-bottom-color:#FBB956}
+.dw .dwx .dw-prompt .dw-in:disabled{border-bottom-color:#2a5566}
+/* F: a console; the task and buttons on the window's title bar, "دورك" and the input on its last row */
+.dw .dwx-f .win .wb{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 18px}
+.dw .dwx-f .dwx-task{color:#fff}.dw .dwx-f .dwx-task .k{color:#BFEFE5}
+.dw .dwx-f .dwx-you{display:flex;align-items:center;gap:14px;background:#E6F6F4;border-top:3px solid #2EC5A7;padding:12px 18px}
+.dw .dwx-f .dwx-you .dw-in{width:560px;font-size:30px;height:52px;margin:0 auto 0 0}
+.dw .dwx-f > .dw-msg{text-align:center}
+/* G: a floating card on the window (task + buttons), a yellow "دورك" card under it */
+.dw .dwx-g .dwx-card{position:absolute;top:66px;right:26px;width:480px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.dw .dwx-g .dwx-you{position:absolute;top:286px;right:26px;width:480px;background:#FBB956;color:#243B6B;padding:16px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.dw .dwx-g .dwx-you .k{color:#243B6B}
+.dw .dwx-g > .dw-msg{position:absolute;bottom:18px;right:26px;width:480px;background:#fff;padding:8px 14px;text-align:right}
+.dw .dwx-g > .dw-msg:empty{display:none}
+/* H: one dark screen; task on top, window in the middle, "دورك" and the message at the bottom */
+.dw .dwb:has(.dwx-h){background:#243B6B;border-radius:0!important;overflow:hidden}
+.dw .dwx-h{padding:14px 18px;gap:12px}
+.dw .dwx-h .dwx-top{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#fff}.dw .dwx-h .dwx-task .k{color:#BFEFE5}
+.dw .dwx-h .win{border:0}.dw .dwx-h .win .wb{background:#022B3A}
+.dw .dwx-h .dwx-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;color:#fff;min-height:44px}
+.dw .dwx-h .dwx-you .k{color:#FBB956}.dw .dwx-h .dw-msg{color:#fff}.dw .dwx-h .dw-msg.ok{color:#8FE3D8}.dw .dwx-h .dw-msg.no{color:#D4DBE9}
+/* I: two numbered steps across the top (1 watch, 2 your turn), the window under them */
+.dw .dwx-i .dwx-steps{display:flex;gap:12px;align-items:stretch}
+.dw .dwx-i .st1,.dw .dwx-i .st2{flex:1;display:flex;align-items:center;gap:14px;background:#E9F2F0;padding:12px 16px}
+.dw .dwx-i .dwx-steps > div > i{font-style:normal;width:44px;height:44px;border-radius:50%;background:#243B6B;color:#fff;display:grid;place-items:center;font:700 22px "Segoe UI",sans-serif;flex:none}
+.dw .dwx-i .st2:has(.dwx-you.on){background:#243B6B;color:#fff}.dw .dwx-i .st2:has(.dwx-you.on) > i{background:#FBB956;color:#243B6B}
+.dw .dwx-i .st2:has(.dwx-you.on) .k{color:#BFEFE5}
+.dw .dwx-i .dwx-you{opacity:1}
+.dw .dwx-i .dwx-tools{display:flex;align-items:center}
+.dw .dwx-i > .dw-msg{text-align:center}
+/* J: a sticky note on the window with the task, "دورك" and the buttons */
+.dw .dwx-j .dwx-note{position:absolute;top:70px;right:30px;width:470px;background:#FFE8A3;color:#243B6B;padding:20px 22px;transform:rotate(-1.5deg);
+  box-shadow:0 12px 30px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:14px}
+.dw .dwx-j .dwx-note .dwx-you{border-top:2px dashed #C9A23A;padding-top:12px}.dw .dwx-j .dwx-you .k,.dw .dwx-j .dwx-task .k{color:#8a5a00}
+.dw .dwx-j > .dw-msg{position:absolute;bottom:18px;right:30px;width:470px;background:#fff;padding:8px 14px;text-align:right}
+.dw .dwx-j > .dw-msg:empty{display:none}
+.dw .dwx-f > .dw-msg,.dw .dwx-i > .dw-msg{position:absolute;right:26px;width:520px;background:#fff;padding:8px 14px;text-align:right;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.dw .dwx-f > .dw-msg{bottom:96px}.dw .dwx-i > .dw-msg{bottom:16px}
+.dw .dwx-f > .dw-msg:empty,.dw .dwx-i > .dw-msg:empty{display:none}

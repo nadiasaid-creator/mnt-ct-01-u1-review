@@ -1,0 +1,50 @@
+/* =====================================================================
+   THEME — Muntaliq V2 (00_source/BRAND.md). Change a colour, font, logo or
+   background here and it changes across the whole course.
+   The engine's variable names are generic roles; the values are Muntaliq's.
+   ===================================================================== */
+
+/* IBM Plex Sans Arabic (Arabic + Latin), bundled so the course works offline and in the LMS. Licence: SIL OFL (fonts/OFL.txt). */
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/IBMPlexSansArabic-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/IBMPlexSansArabic-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/IBMPlexSansArabic-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* roles used by the engine            Muntaliq value                     */
+  --dark-teal:  #243B6B;   /* primary dark: bands, body text      Navy 800      */
+  --aqua:       #1F7A68;   /* titles, active, progress            track accent CT (text-safe on white) */
+  --light-teal: #2EC5A7;   /* done / correct                      Turquoise 400 (the Dot) */
+  --blue-grey:  #4A5A7A;   /* secondary text                                    */
+  --coral:      #243B6B;   /* wrong: Muntaliq has no red; wrong = navy + ✗ mark (approved feedback screens) */
+  --yellow:     #FBB956;   /* focus outline, flags                Dawn 300      */
+  --white:      #FFFFFF;
+  --tint:       #E9F2F0;   /* track tint */
+  --ink:        #111827;
+  --paper:      #F6F7F9;
+  --mist:       #D4DBE9;
+
+  --heading:    var(--dark-teal);
+  --subheading: var(--dark-teal);
+  --body-text:  var(--ink);
+
+  --font: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+
+  /* title screens: navy, no photo overlay (Muntaliq uses the vector cast, not photos) */
+  --photo-overlay: linear-gradient(var(--dark-teal), var(--dark-teal));
+  --content-wash: linear-gradient(120deg, rgba(46,197,167,.10) 0%, rgba(46,197,167,0) 38%);
+
+  --radius: 16px;
+}
+
+/* Logos (provisional V2 logo, BRAND.md D1) and title screens: navy + one pose of the fixed Muntaliq cast inside the arch frame (background: photo-1 … photo-8; drawn in engine/mnt-frame.css). */
+.logo                  { background-image: url("img/logo-dark.png"); }
+.logo.white            { background-image: url("img/logo-white.png"); }
+.title-screen.photo-1  { --cast: url("../theme/img/cast_man-tablet.png"); }
+.title-screen.photo-2  { --cast: url("../theme/img/cast_woman-arms.png"); }
+.title-screen.photo-3  { --cast: url("../theme/img/cast_woman-idea.png"); }
+.title-screen.photo-4  { --cast: url("../theme/img/cast_man-presenting.png"); }
+.title-screen.photo-5  { --cast: url("../theme/img/cast_woman-presenting.png"); }
+.title-screen.photo-6  { --cast: url("../theme/img/cast_man-desk.png"); }
+.title-screen.photo-7  { --cast: url("../theme/img/cast_woman-desk.png"); }
+.title-screen.photo-8  { --cast: url("../theme/img/cast_man-shrug.png"); }

@@ -1,0 +1,29 @@
+/* Course overrides agreed for every coded course (Nadia, 2026-11-02/04). Loaded after the template CSS. Colours = Muntaliq. */
+/* hint / show-me: plain underlined text buttons, kept on one line */
+.v2-task .bt { gap: 34px; flex: 0 0 auto; align-items: center; }
+.v2-task .bt .v2-btn, .v2-task .bt .v2-btn.ghost { background: none !important; border: 0 !important; box-shadow: none !important; padding: 4px 2px !important; font-size: 23px; font-weight: 700; color: var(--dark-teal) !important; text-decoration: underline; text-decoration-color: var(--aqua); text-decoration-thickness: 3px; text-underline-offset: 8px; white-space: nowrap; }
+.v2-task .bt .v2-btn:hover { color: var(--aqua) !important; }
+
+/* no skipping (Nadia, 2026-11-02): while the narration plays, Next is faded and the time bar cannot be dragged */
+/* help drawer: one card per line, with an icon */
+#d-help ul, #d-help ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+#d-help li { display: flex; align-items: center; gap: 16px; background: #F6F7F9; border-inline-start: 5px solid var(--aqua); padding: 14px 18px; font-size: 22px; line-height: 1.5; }
+#d-help li::before { flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--dark-teal); color: #fff; display: grid; place-items: center; font-size: 26px; font-family: "Segoe UI Symbol", "Segoe UI Emoji", sans-serif; }
+#d-help li:nth-child(1)::before { content: "⇄"; }
+#d-help li:nth-child(2)::before { content: "ℹ"; }
+#d-help li:nth-child(3)::before { content: "▤"; }
+#d-help li:nth-child(4)::before { content: "CC"; font-size: 19px; font-weight: 700; }
+#d-help li:nth-child(5)::before { content: "⌕"; }
+/* simulation window a little smaller, so the hint line inside it stays visible above the task bar */
+.v2-sim .v2-syswin { transform: translateX(-50%) scale(.94); transform-origin: top center; }   /* keep the template centring */
+/* C3 zoom button on system pictures, and the full-size view */
+.ds-zoom { position: absolute; top: 10px; left: 10px; z-index: 3; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #fff; background: #243B6B; color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.ds-zoom:hover { background: #1F7A68; }
+.ds-zoom svg { width: 24px; height: 24px; }
+.ds-lightbox { position: absolute; inset: 0; z-index: 50; background: rgba(9,24,58,.88); display: grid; place-items: center; cursor: zoom-out; }
+.ds-lightbox img { max-width: 92%; max-height: 88%; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.ds-lb-x { position: absolute; top: 30px; right: 40px; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #fff; color: #243B6B; font-size: 26px; cursor: pointer; }
+/* Muntaliq contrast (2026-11-27): the track green is text-safe on white only; on navy screens small labels use the turquoise Dot colour */
+.title-screen .eyebrow { color: #2EC5A7 !important; }
+.v2-ring .in span { color: #2EC5A7; }
+.v2-ring.score .in span { color: var(--blue-grey); }

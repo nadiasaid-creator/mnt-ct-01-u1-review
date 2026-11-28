@@ -1,0 +1,23 @@
+/* MNT-CT-01 U1 · course-only style (this course copy only; the Masar engine and theme are untouched). */
+
+/* S24 case scene: the speaking student steps forward a little, the other students (and their bubbles) dim */
+.mntd.case [data-id^="student_"], .mntd.case [data-id^="bubble_"] { transform-origin: 50% 100%; transition: opacity .5s, transform .5s, translate .4s, scale .4s, filter .4s; }
+.mntd.case[data-spk="s1"] [data-id^="student_1"], .mntd.case[data-spk="s2"] [data-id^="student_2"], .mntd.case[data-spk="s3"] [data-id^="student_3"] { translate: 0 -10px; scale: 1.06; z-index: 4; }
+.mntd.case[data-spk="s1"] [data-id^="student_"]:not([data-id^="student_1"]), .mntd.case[data-spk="s1"] [data-id^="bubble_"]:not([data-id="bubble_s1"]),
+.mntd.case[data-spk="s2"] [data-id^="student_"]:not([data-id^="student_2"]), .mntd.case[data-spk="s2"] [data-id^="bubble_"]:not([data-id="bubble_s2"]),
+.mntd.case[data-spk="s3"] [data-id^="student_"]:not([data-id^="student_3"]), .mntd.case[data-spk="s3"] [data-id^="bubble_"]:not([data-id="bubble_s3"]) { filter: opacity(.4) saturate(.5); }
+@media (prefers-reduced-motion: reduce) { .mntd.case [data-id^="student_"] { transition: none; translate: none !important; scale: none !important; } }
+
+/* activities (engine I09 / I10): rows «label · drop place» and a four-bucket row */
+.ix .mnt-sf { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+.ix .mnt-sf .ix-fld { grid-template-columns: 260px 1fr; font-size: 22px; }
+.ix .mnt-sf .ix-slot { min-height: 52px; direction: rtl; }
+.ix .mnt-sf .ix-slot .ix-it { font-size: 18px !important; }
+.ix .mnt-fix .mnt-fixed { display: flex; align-items: center; justify-content: center; min-height: 46px; border: 2px solid var(--lt); background: rgba(46,197,167,.16); font-size: 18px; font-weight: 600; }
+.ix .mnt-bins4 { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.ix .mnt-bins4 .ix-bin > b { font-size: 22px; }
+.ix .ix-pool .ix-it { font-size: 19px !important; padding: 8px 14px; }
+/* seven rows (S22): tighter rows so the end message stays clear of the last row */
+.ix .mnt-sf { gap: 6px; }
+.ix .mnt-sf .ix-slot { min-height: 44px; }
+.ix .mnt-fix .mnt-fixed { min-height: 40px; }
